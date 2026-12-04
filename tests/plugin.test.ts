@@ -64,7 +64,8 @@ test('the functions carry the names the core\'s tools look for, and run the offi
   assert.match(compose, /^ {4}user: "\$\{DDEV_UID\}:\$\{DDEV_GID\}"$/m, 'as the project\'s own user');
   assert.match(compose, /^ {4}command: \["\.\/\.webship-jellyfin\/jellyfin-start\.sh"\]$/m, 'the plugin\'s start script');
   const start = read('scripts/jellyfin-start.sh');
-  assert.match(start, /^exec \/jellyfin\/jellyfin --datadir \/var\/www\/html\/server --cachedir \/var\/www\/html\/cache --webdir \/var\/www\/html\/web \\$/m, 'the server as the main process, so that a stop reaches it, its web client from web/');
+  assert.match(start, /^exec \/jellyfin\/jellyfin --datadir \/var\/www\/html\/server --configdir \/var\/www\/html\/server\/config \\$/m, 'the server as the main process, so that a stop reaches it, its data and its configuration in the project');
+  assert.match(start, /^ {2}--logdir \/var\/www\/html\/server\/log --cachedir \/var\/www\/html\/cache --webdir \/var\/www\/html\/web \\$/m, 'its log and cache in the project too, its web client from web/');
   assert.match(start, /grep -v -e '"chromecastPlayer\/plugin"' -e '"youtubePlayer\/plugin"'/, 'the web client without the players that load a script from another site, by default');
   assert.match(start, /web-client-outside-plugins/, 'unless the setting says otherwise');
   const media = read('scripts/jellyfin-make-media.sh');

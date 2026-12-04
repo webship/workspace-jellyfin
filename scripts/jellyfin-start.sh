@@ -28,5 +28,9 @@ else
 fi
 # From its data folder: what the server writes where it runs stays there.
 cd server
-exec /jellyfin/jellyfin --datadir /var/www/html/server --cachedir /var/www/html/cache --webdir /var/www/html/web \
+# Every folder of the server's in the project: the image's own settings (JELLYFIN_CONFIG_DIR=/config/config,
+# JELLYFIN_LOG_DIR=/config/log) would keep its configuration (the setup wizard's, the repositories, the tasks'
+# triggers) in the container, lost when it is made again.
+exec /jellyfin/jellyfin --datadir /var/www/html/server --configdir /var/www/html/server/config \
+  --logdir /var/www/html/server/log --cachedir /var/www/html/cache --webdir /var/www/html/web \
   --ffmpeg /usr/lib/jellyfin-ffmpeg/ffmpeg

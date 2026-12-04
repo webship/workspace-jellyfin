@@ -15,7 +15,8 @@
 # wizard; and the web client without the players that load a script from another site (Google Cast's sender, YouTube's
 # player), unless the plugin's setting web_client_outside_plugins says true.
 #
-# The project's folder: server/ (the server's data: its database, its configuration, its backups in server/data/backups/),
+# The project's folder: server/ (the server's data: its database, its configuration in server/config/, its log in
+# server/log/, its backups in server/data/backups/; never in the container, which a runtime makes again),
 # cache/, web/ (the web client: the image's own, copied once per image, and the project's config.json), media/ (two test-pattern
 # movies and an album of tones, made at the first start by the image's own ffmpeg), and .webship-jellyfin/ (0700):
 # admin-password (0600), line, the start script and the media script, web-client-outside-plugins.
@@ -168,7 +169,8 @@ function jellyfin_runtime_config() {
   rt_claim jellyfin || return 1 ;
   rt_stack image "$(jellyfin_image "${line}")" || return 1 ;
   # The image's entrypoint is the server itself: the stack's own command (its start, then the plugin's start script)
-  # would be handed to the server as its arguments. The stack's image runs it with no entrypoint.
+  # would be handed to the server as its arguments. The stack's image runs it with no entrypoint, until the stack sets
+  # its own (webship/workspace#1051).
   printf '%s\n' '# The image runs its server as its entrypoint; the stack runs its own start command instead.' 'ENTRYPOINT []' \
     | rt_web_build jellyfin || return 1 ;
   rt_serve "${JELLYFIN_PORT}" "$(jellyfin_serve_line)" ;

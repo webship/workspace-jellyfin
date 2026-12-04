@@ -109,8 +109,10 @@ bash cmd-jellyfin-project.sh media1 --install --runtime docker --launch
 a library added while another library's scan runs is not scanned, and stays empty until the next scan (the reason the
 music stayed unlisted in the exploration).
 
-The project's folder: `server/` (the server's data; its backups in `server/data/backups/`), `cache/`, `web/` (the web
-client, copied from the image once per image, 61 MB, with the project's `config.json`), `media/`, and
+The project's folder: `server/` (the server's data, its configuration in `server/config/` and its log in
+`server/log/`, all kept with the project, never in the container; its backups in `server/data/backups/`), `cache/`, `web/` (the web
+client, copied from the image once per image: 61 MB a project, as the server serves a link's path rather than the
+file it points to; with the project's `config.json`), `media/`, and
 `.webship-jellyfin/` (0700): `admin-password` (0600), `line`, the start and media scripts, and
 `web-client-outside-plugins` (the setting, read at each start). Read the admin's password from its file when you need
 it, and never paste it anywhere else.
@@ -160,10 +162,13 @@ moves the `.zip` out of `server/data/backups/` beside the archive. The row's Res
    than the server**, each with its reason, before anything is changed; an older backup of the same major goes in;
 3. the backup goes where the server keeps its own, and **the running server restores it** (`POST /Backup/Restore`; it
    restarts itself), waited for: the session that asked for it is refused once it took place;
-4. the project is stopped and started, so the server loads all the backup holds (its restart after a restore keeps a
-   library's options it had loaded);
-5. **nothing asks the internet,** in the server and in its files: what a backup asked for (a downloader, a repository)
-   is turned off again, and said.
+4. the project is stopped and started, so the server loads all the backup holds. **The reason:** the server's own
+   restart after a restore happens in its process, and keeps the library options it had loaded: the restored
+   `options.xml` files are on disk, but the server still answers, and would scan, with the old ones until its next
+   real start;
+5. **nothing asks the internet,** in the server and in its files (each library's `options.xml` is read on disk too):
+   what a backup brings back is turned off again, and said. A backup brings back the triggers of "Update Plugins" and
+   TheMovieDb's task as the server keeps them, and any downloader or repository it held.
 
 The server's own restore at its start (`--restore-archive`) is never used: on a server that has not run once, it fails
 ("no such table"). A restore brings the backup's accounts: when its admin's password is not this project's, the
@@ -199,6 +204,10 @@ Feature: Watching
 | Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | To be proven |
 | Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | To be proven |
 | Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | To be proven |
+
+Off DDEV, the stack's image runs with no entrypoint: Jellyfin's image has the server itself as its ENTRYPOINT, which
+would be handed the stack's own start command as its arguments. The plugin sets it aside (`ENTRYPOINT []` through
+`rt_web_build`) until the stack sets its own ([webship/workspace#1051](https://github.com/webship/workspace/issues/1051)).
 
 Lando and Docksal are runtimes of the workspace too, not proven with this builder yet: it says so and stops, before
 anything is made.
