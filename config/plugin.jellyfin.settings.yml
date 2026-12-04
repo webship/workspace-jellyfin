@@ -1,0 +1,9 @@
+# The Jellyfin plugin's settings (core/config/plugin.jellyfin.settings.yml): change them in Settings, on the plugin's
+# page, or here, or with `bash core/scripts/plugins.sh --configure jellyfin`.
+
+# The web client's players that load a script from another site: Google Cast's sender (from www.gstatic.com, as an
+# item's page opens, to cast to a TV) and YouTube's player (for trailers). Off (false), the web client asks no other
+# site. On (true), it loads them from Google's and YouTube's sites. Every Jellyfin project of the workspace follows the
+# change at once, while the dashboard runs (and at its next start, or with
+# `bash core/scripts/plugins/jellyfin/jellyfin-web-config.sh`, when the dashboard is not running).
+web_client_outside_plugins: false
