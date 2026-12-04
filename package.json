@@ -1,0 +1,111 @@
+{
+  "name": "@webship.co/workspace-jellyfin",
+  "version": "1.0.0",
+  "description": "Jellyfin for Webship Workspace: the builder (`cmd-jellyfin-project.sh`) in every sites folder, which runs the Jellyfin media server from its official image pinned by digest (12.4 or 10.11.11) with media of its own made by the image's ffmpeg, on DDEV (1 GB) or Docker Compose, Podman or Kubernetes, with every request to another site turned off before its first scan (metadata and artwork downloaders, the plugin repository, remote access, and the web client's Cast and YouTube players unless a setting turns them on). Its backups made and restored through the core's database hook with the server's own backups (a restore refused for a newer or another major version, and checked to ask the internet for nothing), a viewer account on request, the media server's step pack wired into the testing setup of such a project, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-jellyfin.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "config",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "workspacePlugin": {
+    "name": "jellyfin",
+    "label": "Jellyfin",
+    "summary": "Run the Jellyfin media server with its own media, asking no other site",
+    "settingsFile": "plugin.jellyfin.settings.yml",
+    "settingsTemplate": "config/plugin.jellyfin.settings.yml",
+    "labels": "config/settings.labels.yml",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-jellyfin-project.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-jellyfin.sh"
+      ],
+      "args": [
+        "scripts/args/arg-jellyfin.sh"
+      ],
+      "machine": [
+        "scripts/docker-compose.jellyfin.yaml",
+        "scripts/jellyfin.py",
+        "scripts/jellyfin-start.sh",
+        "scripts/jellyfin-make-media.sh",
+        "scripts/jellyfin-web-config.sh",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/jellyfin-builder.md",
+        "ai/agents/jellyfin-tester.md"
+      ],
+      "skills": [
+        "ai/skills/jellyfin-scenarios"
+      ],
+      "commands": [
+        "ai/commands/jellyfin-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/jellyfin-build-and-test.md",
+        "ai/prompts/jellyfin-scenarios-for-a-project.md"
+      ]
+    },
+    "features": [
+      "features/jellyfin.feature",
+      "features/jellyfin-runtimes.feature"
+    ],
+    "featuresSite": "cmd-jellyfin-project.sh ci-jellyfin --install --runtime docker"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.13",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": []
+}

@@ -1,0 +1,2 @@
+# Labels of the Jellyfin plugin's settings on the Settings page.
+web_client_outside_plugins: "Web client: Google Cast and YouTube players (they load scripts from Google's and YouTube's sites)"

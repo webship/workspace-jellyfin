@@ -1,0 +1,33 @@
+# The media server in this project: Jellyfin's official image (pinned by digest in .env), capped at 1 GB, run as the
+# project's own user; its start script (../.webship-jellyfin/jellyfin-start.sh) makes the project's media once, serves
+# the web client from ../web/ (its config.json without the players that load a script from another site, unless the
+# plugin's setting says otherwise), and runs the server as the main process, so a stop reaches it. Its data in
+# ../server/ and ../cache/, its media in ../media/. DDEV's router serves its address. Written by the Jellyfin builder of
+# the workspace (the plugin's docker-compose.jellyfin.yaml); build again rather than editing by hand.
+services:
+  # The project's own web container steps aside from the project's address, which the router sends to the server.
+  web:
+    environment:
+      - HTTP_EXPOSE=8093:80,8025:8025
+      - HTTPS_EXPOSE=8457:80,8026:8025
+  jellyfin:
+    image: "${JELLYFIN_IMAGE}"
+    container_name: ddev-${DDEV_SITENAME}-jellyfin
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    restart: "no"
+    mem_limit: 1g
+    memswap_limit: 1g
+    user: "${DDEV_UID}:${DDEV_GID}"
+    expose:
+      - "8096"
+    volumes:
+      - ${DDEV_APPROOT}:/var/www/html
+    working_dir: /var/www/html
+    entrypoint: ["/bin/sh"]
+    command: ["./.webship-jellyfin/jellyfin-start.sh"]
+    environment:
+      VIRTUAL_HOST: ${DDEV_HOSTNAME}
+      HTTP_EXPOSE: "80:8096"
+      HTTPS_EXPOSE: "443:8096"
