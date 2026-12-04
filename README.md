@@ -200,10 +200,14 @@ Feature: Watching
 
 | Runtime | The address | Proven with this builder |
 | --- | --- | --- |
-| DDEV (the default) | `https://<name>.ddev.site` | To be proven |
-| Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | To be proven |
-| Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | To be proven |
-| Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | To be proven |
+| DDEV (the default) | `https://<name>.ddev.site` | Yes: built in 39 s; a stop and a start, nothing comes back; the step pack 8/8; a backup restored (an account back, a downloader the backup held turned off again); the server capped at 1 GB before and after |
+| Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | Yes: the same; a stop in 0.6 s (the container capped by hand, 1 GB) |
+| Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | Yes: the same; a stop in 0.7 s (the container capped by hand, 1 GB) |
+| Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | Yes (kind): the same, the pod made again by its limit's rollout; a stop in 0.1 s (the pod limited by hand, 1 GiB) |
+
+Each proof built 12.4 with `--install` (on core 1.0.58). Off DDEV the proofs capped the containers by hand
+(`docker update` / `podman update --memory 1g`, `mem_limit` in the project's `compose.yaml`, a 1 GiB limit on the
+Kubernetes deployment), as the plugin cannot yet ([webship/workspace#1044](https://github.com/webship/workspace/issues/1044)).
 
 Off DDEV, the stack's image runs with no entrypoint: Jellyfin's image has the server itself as its ENTRYPOINT, which
 would be handed the stack's own start command as its arguments. The plugin sets it aside (`ENTRYPOINT []` through
