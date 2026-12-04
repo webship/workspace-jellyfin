@@ -154,11 +154,12 @@ test('an unproven line, a bad name or an unproven runtime stop the build before 
 for (const rt of ['docker', 'podman']) {
   test(`on ${rt}: the official image as the stack, the server from the plugin's start script; never a ddev.site`, () => {
     const { root, scripts, config } = workspace('drupal');
-    const stubs = `runtime_of() { echo ${rt} ; } ; rt_url() { echo http://127.0.0.1:8600 ; } ; rt_claim() { echo "rt_claim $*" >> "$LOG" ; } ; rt_stack() { echo "rt_stack $*" >> "$LOG" ; } ; rt_serve() { echo "rt_serve $*" >> "$LOG" ; } ;`;
+    const stubs = `runtime_of() { echo ${rt} ; } ; rt_url() { echo http://127.0.0.1:8600 ; } ; rt_claim() { echo "rt_claim $*" >> "$LOG" ; } ; rt_stack() { echo "rt_stack $*" >> "$LOG" ; } ; rt_serve() { echo "rt_serve $*" >> "$LOG" ; } ; rt_web_build() { echo "rt_web_build $1: $(grep -v '^#' | tr '\\n' ' ')" >> "$LOG" ; } ;`;
     const r = bash(`${stubs} jellyfin_build`, { WORKSPACE_SCRIPTS: scripts, WORKSPACE_CONFIG: config, WORKSPACE_ROOT: root, doc_name: 'dev', PROJECT_NAME: 'jf5' });
     assert.strictEqual(r.status, 0, r.stdout + r.stderr);
     assert.match(r.calls, /^rt_claim jellyfin$/m);
     assert.match(r.calls, new RegExp(`^rt_stack image ${IMAGE.replace(/[.]/g, '\\.')}$`, 'm'));
+    assert.match(r.calls, /^rt_web_build jellyfin: ENTRYPOINT \[\] $/m, 'the image\'s own entrypoint (the server) set aside for the stack\'s start');
     assert.match(r.calls, /^rt_serve 8096 exec sh \.\/\.webship-jellyfin\/jellyfin-start\.sh$/m);
     assert.match(r.stdout, /http:\/\/127\.0\.0\.1:8600/);
     assert.doesNotMatch(r.calls + r.stdout, /ddev\.site/);

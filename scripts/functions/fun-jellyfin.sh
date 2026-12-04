@@ -167,6 +167,10 @@ function jellyfin_runtime_config() {
   local line="$1" ;
   rt_claim jellyfin || return 1 ;
   rt_stack image "$(jellyfin_image "${line}")" || return 1 ;
+  # The image's entrypoint is the server itself: the stack's own command (its start, then the plugin's start script)
+  # would be handed to the server as its arguments. The stack's image runs it with no entrypoint.
+  printf '%s\n' '# The image runs its server as its entrypoint; the stack runs its own start command instead.' 'ENTRYPOINT []' \
+    | rt_web_build jellyfin || return 1 ;
   rt_serve "${JELLYFIN_PORT}" "$(jellyfin_serve_line)" ;
 }
 
