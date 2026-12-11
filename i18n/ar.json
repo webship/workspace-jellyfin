@@ -1,0 +1,10 @@
+{
+  "--install` from a sites folder (dev, test, sandboxes, demos), at https://": "--install` من مجلد مواقع (dev, test, sandboxes, demos)، على https://",
+  ".ddev.site: 12.4 by": ".ddev.site: الإصدار 12.4 بشكل",
+  "` sets up webship-js with the step pack @webship-js/jellyfin-steps on such a project: its steps sign in,": "` يُعدّ webship-js مع حزمة الخطوات @webship-js/jellyfin-steps على مشروع كهذا: خطواتها تسجّل الدخول،",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "default, or `--line 10.11.11`; its admin webship-admin, its password in": "افتراضي، أو `--line 10.11.11`؛ ومسؤوله webship-admin، وكلمة مروره في",
+  "with `bash cmd-jellyfin-project.sh": "بالأمر `bash cmd-jellyfin-project.sh",
+  "Jellyfin": "Jellyfin",
+  "Run the Jellyfin media server with its own media, asking no other site": "شغّل خادم الوسائط Jellyfin بوسائطه الخاصة، دون الطلب من أي موقع آخر"
+}
