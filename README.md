@@ -248,6 +248,10 @@ CI runs the same on Node.js 24 and 26, checks that every shell script parses, an
 features against a dashboard with the plugin installed (`featuresSite`:
 `cmd-jellyfin-project.sh ci-jellyfin --install --runtime docker`).
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 ISC (see `LICENSE`). The package carries no code of Jellyfin: the builder pulls the official image.
