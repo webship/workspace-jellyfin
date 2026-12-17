@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-jellyfin
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-jellyfin) · [GitHub](https://github.com/webship/workspace-jellyfin) · [Issues](https://github.com/webship/workspace-jellyfin/issues) · [Releases](https://github.com/webship/workspace-jellyfin/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/jellyfin) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Jellyfin for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that runs the Jellyfin
 media server from its official image, with media of its own and every request to another site turned off; the
 [media server's step pack](https://github.com/webship/jellyfin-steps) wired into the testing setup of such a project;
@@ -37,7 +41,7 @@ the core with the database hook (webship/workspace#937), and says so on an older
 Jellyfin is GPL-2.0, its web client too, and the image's ffmpeg (jellyfin-ffmpeg) is a GPL build. This plugin only
 pulls the official image (it never redistributes it) and carries no code of Jellyfin.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -46,6 +50,8 @@ bash core/scripts/plugins.sh --activate jellyfin --with-needs    # plugins.jelly
 bash core/scripts/plugins.sh --install jellyfin                  # the builder, functions, args, AI items, its settings file
 bash core/scripts/plugins.sh --configure jellyfin                # its one setting: web_client_outside_plugins
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require jellyfin --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
@@ -86,6 +92,14 @@ builder's own requests to the server (its setup, a backup, a restore) are sent f
 | `ai/` | The agents, the skill, the command and the prompts |
 | `src/index.ts` | `register(api)`: what the assistant is told about Jellyfin here, and the setting followed |
 | `features/jellyfin.feature`, `features/jellyfin-runtimes.feature` | Scenarios for the dashboard's own browser suite |
+
+## Users and roles
+
+None yet: the plugin makes no test account today.
+
+More roles: planned (`admin`, `viewer`).
+
+Roles as Jellyfin documents them: https://jellyfin.org/docs/general/server/users/adding-managing-users
 
 ## The commands
 
